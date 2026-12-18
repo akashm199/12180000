@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10172d">
+    <link rel="icon" href="data:,">
+    <title>Shayari Banner Studio</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+<main class="app-shell">
+    <header class="topbar">
+        <a class="brand" href="/" aria-label="Shayari Banner Studio home">
+            <span class="brand-mark" aria-hidden="true">S</span>
+            <span>Shayari <span class="brand-light">Studio</span></span>
+        </a>
+        <span class="topbar-note">A little poetry, made yours</span>
+    </header>
+
+    <section class="intro">
+        <p class="eyebrow">YOUR WORDS, YOUR MOMENT</p>
+        <h1>Make a banner<br><span>that feels like you.</span></h1>
+        <p class="intro-copy">Turn your shayari into a portrait-ready banner to keep or share.</p>
+    </section>
+
+    <section class="workspace" aria-label="Banner editor">
+        <form id="banner-form" class="editor-panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">THE EDITOR</p>
+                    <h2>Make it personal</h2>
+                </div>
+                <span class="step-badge">01 / 02</span>
+            </div>
+
+            <label class="field-label" for="title">Banner title</label>
+            <input id="title" name="title" type="text" maxlength="60" value="Khamoshi"
+                   placeholder="Give your shayari a title" required>
+
+            <div class="field-heading">
+                <span class="field-label">Your shayari</span>
+                <span class="field-hint">Choose 2 or 4 lines</span>
+            </div>
+            <div class="line-count" role="group" aria-label="Number of shayari lines">
+                <label><input type="radio" name="line-count" value="2" checked><span>2 lines</span></label>
+                <label><input type="radio" name="line-count" value="4"><span>4 lines</span></label>
+            </div>
+            <div class="poem-fields">
+                <label class="sr-only" for="line-1">Shayari line 1</label>
+                <textarea id="line-1" maxlength="140" rows="2" required>Kuch baatein khamoshi mein bhi kahi jaati hain</textarea>
+                <label class="sr-only" for="line-2">Shayari line 2</label>
+                <textarea id="line-2" maxlength="140" rows="2" required>Dil ki dhadkan sunne wale samajh jaate hain</textarea>
+                <label class="sr-only extra-line" for="line-3">Shayari line 3</label>
+                <textarea class="extra-line" id="line-3" maxlength="140" rows="2"
+                          placeholder="Write your third line"></textarea>
+                <label class="sr-only extra-line" for="line-4">Shayari line 4</label>
+                <textarea class="extra-line" id="line-4" maxlength="140" rows="2"
+                          placeholder="Write your fourth line"></textarea>
+            </div>
+
+            <label class="field-label theme-label" for="theme">Choose a mood</label>
+            <select id="theme" name="theme">
+                <option value="midnight">Midnight violet</option>
+                <option value="sunset">Golden sunset</option>
+                <option value="rose">Dusty rose</option>
+                <option value="forest">Quiet forest</option>
+            </select>
+
+            <button id="generate-button" class="primary-button" type="submit">
+                <span>Generate &amp; download PNG</span>
+                <span aria-hidden="true">↗</span>
+            </button>
+            <p id="status" class="status" role="status" aria-live="polite">
+                Your live preview updates as you write.
+            </p>
+            <p class="save-note">A copy is also saved in the server folder configured by the app owner.</p>
+        </form>
+
+        <section class="preview-panel" aria-label="Live banner preview">
+            <div class="preview-heading">
+                <div>
+                    <p class="eyebrow">THE PREVIEW</p>
+                    <h2>Made for your story</h2>
+                </div>
+                <span class="format-badge">9:16 <span>PORTRAIT</span></span>
+            </div>
+            <div class="preview-stage">
+                <article id="preview-card" class="preview-card theme-midnight">
+                    <span class="ornament ornament-one" aria-hidden="true"></span>
+                    <span class="ornament ornament-two" aria-hidden="true"></span>
+                    <span class="banner-kicker">SHAYARI&nbsp; / &nbsp;MOMENTS</span>
+                    <h3 id="preview-title">KHAMOSHI</h3>
+                    <span class="title-rule" aria-hidden="true"></span>
+                    <div class="poem-panel">
+                        <div id="preview-lines" class="preview-lines"></div>
+                    </div>
+                    <span class="banner-footer">MADE WITH SHAYARI BANNER STUDIO</span>
+                </article>
+                <img id="generated-image" class="generated-image" alt="Generated shayari banner" hidden>
+            </div>
+            <p class="preview-caption"><span class="preview-dot"></span> Portrait format · 1080 × 1920 px</p>
+        </section>
+    </section>
+
+    <footer class="page-footer">
+        <span>Made for the words you want to keep.</span>
+        <span>SHAYARI BANNER STUDIO</span>
+    </footer>
+</main>
+</body>
+</html>
