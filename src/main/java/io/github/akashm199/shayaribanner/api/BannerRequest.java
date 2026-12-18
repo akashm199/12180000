@@ -10,11 +10,13 @@ import java.util.List;
 
 public record BannerRequest(
         @NotBlank @Size(max = 60) String title,
-        @NotNull @Size(min = 2, max = 4) List<@NotBlank @Size(max = 140) String> lines,
+        @NotNull @Size(min = 2, max = 4) List<String> lines,
         @Pattern(regexp = "midnight|sunset|rose|forest") String theme
 ) {
-    @AssertTrue(message = "Shayari must contain exactly 2 or 4 lines")
-    public boolean isSupportedLineCount() {
-        return lines != null && (lines.size() == 2 || lines.size() == 4);
+    @AssertTrue(message = "Shayari lines must contain 2 or 4 non-blank lines of at most 140 characters")
+    public boolean isSupportedLines() {
+        return lines != null
+                && (lines.size() == 2 || lines.size() == 4)
+                && lines.stream().allMatch(line -> line != null && !line.isBlank() && line.length() <= 140);
     }
 }
